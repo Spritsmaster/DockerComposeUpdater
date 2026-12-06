@@ -1,0 +1,15 @@
+services:
+  twitch-drops-miner:
+    image: ghcr.io/simpliaj/twitchdropsminer:latest
+    container_name: twitch-drops-miner
+    init: true
+    stop_grace_period: 30s
+    shm_size: 256m
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=Europe/Vienna
+      - WEB_PASSWORD=0
+    restart: unless-stopped
